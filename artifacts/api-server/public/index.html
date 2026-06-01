@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roast My GitHub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-badge">🔥 AI-Powered</div>
+      <h1 class="hero-title">Roast My GitHub</h1>
+      <p class="hero-sub">Enter a GitHub username. Receive devastating truths.</p>
+    </header>
+
+    <main class="card">
+      <form id="roast-form" autocomplete="off">
+        <div class="field-row">
+          <div class="input-wrap">
+            <span class="input-icon">@</span>
+            <input
+              id="username"
+              type="text"
+              placeholder="github-username"
+              maxlength="39"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+            />
+          </div>
+
+          <div class="select-wrap">
+            <select id="style">
+              <option value="default">🔥 Default</option>
+              <option value="corporate">💼 Corporate</option>
+              <option value="pirate">🏴‍☠️ Pirate</option>
+              <option value="haiku">🌸 Haiku</option>
+              <option value="shakespearean">🎭 Shakespearean</option>
+            </select>
+          </div>
+
+          <button id="submit-btn" type="submit">
+            <span class="btn-label">Roast Me</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="state-container">
+        <div id="empty-state" class="state active">
+          <div class="empty-art">
+            <div class="octocat-grid">
+              <span>📦</span><span>💤</span><span>🤔</span>
+              <span>📝</span><span>🐙</span><span>🔧</span>
+              <span>😬</span><span>📊</span><span>🚀</span>
+            </div>
+          </div>
+          <p class="empty-title">Your commit history awaits judgment.</p>
+          <p class="empty-hint">Try a friend's username, a celebrity dev, or your own if you're brave.</p>
+        </div>
+
+        <div id="loading-state" class="state">
+          <div class="spinner-ring"></div>
+          <p id="loading-text" class="loading-text">Fetching repositories…</p>
+        </div>
+
+        <div id="result-state" class="state">
+          <div class="result-header">
+            <div class="result-meta">
+              <span id="result-name" class="result-username"></span>
+              <span id="result-repos" class="result-repos"></span>
+              <span id="result-style-badge" class="style-badge"></span>
+            </div>
+          </div>
+          <blockquote id="roast-text" class="roast-text"></blockquote>
+          <button id="roast-again-btn" class="roast-again-btn" type="button">
+            Roast Again
+          </button>
+        </div>
+
+        <div id="error-state" class="state">
+          <div class="error-icon">💀</div>
+          <p id="error-title" class="error-title"></p>
+          <p id="error-message" class="error-message"></p>
+          <button id="try-again-btn" class="try-again-btn" type="button">Try Again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Built for the brave. No repositories were harmed in the making of this roast.
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 import { Router, type IRouter } from "express";
+import rateLimit from "express-rate-limit";
 import { fetchGitHubProfile, GitHubNotFoundError, GitHubRateLimitError } from "../lib/github";
 import { generateRoast, type RoastStyle } from "../lib/gemini";
 
@@ -6,7 +7,18 @@ const router: IRouter = Router();
 
 const VALID_STYLES: RoastStyle[] = ["default", "corporate", "pirate", "haiku", "shakespearean"];
 
-router.post("/roast", async (req, res): Promise<void> => {
+const roastLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: "Too many requests",
+    message: "You're roasting too fast. Please wait a minute before trying again.",
+  },
+});
+
+router.post("/roast", roastLimiter, async (req, res): Promise<void> => {
   const { username, style } = req.body as { username?: unknown; style?: unknown };
 
   // --- Validate username ---
