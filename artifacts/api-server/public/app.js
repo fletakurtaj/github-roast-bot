@@ -22,6 +22,8 @@
 
   const roastAgainBtn = document.getElementById("roast-again-btn");
   const tryAgainBtn   = document.getElementById("try-again-btn");
+  const shareBtn      = document.getElementById("share-btn");
+  const shareLabel    = shareBtn.querySelector(".share-label");
 
   const LOADING_MESSAGES = [
     "Fetching repositories…",
@@ -157,6 +159,39 @@
 
     showState("error");
   }
+
+  // ── Share button ───────────────────────────────────────────────────
+
+  shareBtn.addEventListener("click", function () {
+    const username = resultName.textContent || "";
+    const style    = resultStyle.textContent || "";
+    const roast    = roastText.textContent || "";
+    const text     = `🔥 GitHub Roast for ${username} (${style} style)\n\n${roast}\n\nGet roasted at Roast My GitHub`;
+
+    navigator.clipboard.writeText(text).then(function () {
+      shareLabel.textContent = "Copied!";
+      shareBtn.classList.add("copied");
+      setTimeout(function () {
+        shareLabel.textContent = "Share";
+        shareBtn.classList.remove("copied");
+      }, 2000);
+    }).catch(function () {
+      // Fallback for browsers that block clipboard access
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      shareLabel.textContent = "Copied!";
+      shareBtn.classList.add("copied");
+      setTimeout(function () {
+        shareLabel.textContent = "Share";
+        shareBtn.classList.remove("copied");
+      }, 2000);
+    });
+  });
 
   // ── Reset buttons ──────────────────────────────────────────────────
 

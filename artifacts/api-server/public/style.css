@@ -290,7 +290,14 @@ body {
   margin-bottom: 20px;
 }
 
-.roast-again-btn {
+.result-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.roast-again-btn,
+.share-btn {
   background: transparent;
   border: 1px solid var(--border2);
   border-radius: var(--radius-sm);
@@ -300,11 +307,24 @@ body {
   padding: 9px 18px;
   cursor: pointer;
   transition: border-color .15s, color .15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .roast-again-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.share-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.share-btn.copied {
+  border-color: var(--green);
+  color: var(--green);
 }
 
 /* Error state */
