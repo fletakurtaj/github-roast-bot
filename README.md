@@ -22,8 +22,8 @@ Because this project uses a **lightweight Express backend and zero frontend fram
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/your-username/roast-my-github.git
-cd roast-my-github
+git clone https://github.com/fletakurtaj/github-roast-bot.git
+cd github-roast-bot
 ```
 
 ### 2. Install dependencies
